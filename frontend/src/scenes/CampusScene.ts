@@ -17,6 +17,8 @@ const PROBABILITY_BLOCK_TILE: Tile = { x: SPAWN.x, y: SPAWN.y - 3 };
 const PORTAL_TILE: Tile = { x: SPAWN.x + 3, y: SPAWN.y };
 const GRAY_PORTAL_TILE: Tile = { x: PROBABILITY_BLOCK_TILE.x, y: PROBABILITY_BLOCK_TILE.y + 6 };
 const GRAY_PORTAL_COLOR = 0x8a8a8a;
+const SOLITAIRE_PORTAL_TILE: Tile = { x: PORTAL_TILE.x, y: PROBABILITY_BLOCK_TILE.y };
+const SOLITAIRE_PORTAL_COLOR = 0xff5fa2;
 
 /** True while a dialog is up, so the player shouldn't move or start anything else. */
 function isDialogOpen(): boolean {
@@ -70,6 +72,7 @@ export default class CampusScene extends Phaser.Scene {
     const probabilityBlock = new ProbabilityBlock(this, tiles, PROBABILITY_BLOCK_TILE.x, PROBABILITY_BLOCK_TILE.y);
     const portal = new Portal(this, tiles, PORTAL_TILE.x, PORTAL_TILE.y);
     const grayPortal = new Portal(this, tiles, GRAY_PORTAL_TILE.x, GRAY_PORTAL_TILE.y, GRAY_PORTAL_COLOR);
+    const solitairePortal = new Portal(this, tiles, SOLITAIRE_PORTAL_TILE.x, SOLITAIRE_PORTAL_TILE.y, SOLITAIRE_PORTAL_COLOR);
 
     // --- 5. Player: resumes from the save, unless the map changed and that tile is now solid ---
     const saved = this.savedTile;
@@ -96,6 +99,10 @@ export default class CampusScene extends Phaser.Scene {
       } else if (grayPortal.isNextTo(tile)) {
         openPortalDialog('Something gray waits on the other side.', () =>
           this.scene.start('GrayDimensionScene', { campusTile: this.player.tile })
+        );
+      } else if (solitairePortal.isNextTo(tile)) {
+        openPortalDialog('Cards are shuffling themselves on the other side.', () =>
+          this.scene.start('CategorySolitaireScene', { campusTile: this.player.tile })
         );
       }
     });

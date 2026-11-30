@@ -3,6 +3,7 @@ import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { loadGame, type LoadedGame } from './save';
 import CampusScene from './scenes/CampusScene';
+import CategorySolitaireScene from './scenes/CategorySolitaireScene/CategorySolitaireScene';
 import ComputerDefenseScene from './scenes/ComputerDefenseScene';
 import GrayDimensionScene from './scenes/GrayDimensionScene';
 import PortalDialog from './ui/PortalDialog';
@@ -11,7 +12,7 @@ import StatsPanel from './ui/StatsPanel';
 import { TILE } from './world/TileGrid';
 
 // Saves name their scene by key, so every scene a player can be in must be listed here
-const SCENES: Record<string, typeof Phaser.Scene> = { CampusScene, ComputerDefenseScene, GrayDimensionScene };
+const SCENES: Record<string, typeof Phaser.Scene> = { CampusScene, CategorySolitaireScene, ComputerDefenseScene, GrayDimensionScene };
 const FIRST_SCENE = 'CampusScene';
 
 async function start(): Promise<void> {
@@ -26,6 +27,7 @@ async function start(): Promise<void> {
     width: 30 * TILE,
     height: 22 * TILE,
     backgroundColor: '#1c172e',
+    disableContextMenu: true,
     scale: {
       mode: Phaser.Scale.FIT,
       autoCenter: Phaser.Scale.CENTER_BOTH,

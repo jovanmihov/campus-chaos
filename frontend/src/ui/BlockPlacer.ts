@@ -35,7 +35,6 @@ export default class BlockPlacer {
       .setVisible(false);
     this.range = scene.add.graphics().setDepth(RANGE_DEPTH).setVisible(false);
 
-    scene.input.mouse?.disableContextMenu();
     scene.input.on('pointermove', (pointer: Phaser.Input.Pointer) => this.onPointerMove(pointer));
     scene.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.onPointerDown(pointer));
     scene.input.keyboard?.on('keydown-ESC', () => this.select(null));
