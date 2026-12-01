@@ -5,6 +5,7 @@ export interface SceneControl {
   label: string;
   onClick?: () => void;
   disabled?: boolean;
+  touchOnly?: boolean;
 }
 
 let controls: readonly SceneControl[] = [];

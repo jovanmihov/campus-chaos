@@ -52,7 +52,7 @@ export default class ComputerDefenseScene extends Phaser.Scene {
 
     const showControls = (waveRunning: boolean): void =>
       setSceneControls(this, [
-        { label: '< Back to campus', onClick: () => this.scene.start('CampusScene', { tile: this.campusTile }) },
+        { label: '< Back', onClick: () => this.scene.start('CampusScene', { tile: this.campusTile }) },
         waveRunning ? { label: 'Wave running', onClick: () => {}, disabled: true } : { label: 'Start wave', onClick: startWave },
       ]);
     const startWave = (): void => {

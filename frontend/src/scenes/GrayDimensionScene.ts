@@ -150,7 +150,7 @@ export default class GrayDimensionScene extends Phaser.Scene {
 
   private updateCounter(): void {
     setSceneControls(this, [
-      { label: '< Back to campus', onClick: () => this.scene.start('CampusScene', { tile: this.campusTile }) },
+      { label: '< Back', onClick: () => this.scene.start('CampusScene', { tile: this.campusTile }) },
       { label: `Tests: ${this.testCount - this.papers.size}/${this.testCount}` },
     ]);
   }

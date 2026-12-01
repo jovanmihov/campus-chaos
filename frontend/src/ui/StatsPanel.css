@@ -58,6 +58,22 @@
   outline: none;
 }
 
+.stats-panel__button--touch {
+  display: none;
+  padding: 16px 12px;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  background-color: #4b3f70;
+  border-color: #e8e4f5;
+}
+
+@media (pointer: coarse) {
+  .stats-panel__button--touch {
+    display: block;
+  }
+}
+
 .stats-panel__button:disabled {
   opacity: 0.6;
   cursor: default;
@@ -94,4 +110,33 @@
   height: 100%;
   background-color: #4ade80;
   transition: width 200ms ease-out;
+}
+
+/* Phones outside the campus: no stats, just the scene's buttons and readouts,
+   floating in the empty strip right of the game (the joystick has the left one) */
+@media (pointer: coarse) {
+  body:not(.on-campus) .stats-panel {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: auto;
+    padding: 0;
+    background: none;
+    border: none;
+    overflow: visible;
+  }
+
+  body:not(.on-campus) .stats-panel > :not(.stats-panel__controls) {
+    display: none;
+  }
+
+  /* Each button only as wide as its label, so it covers as little of the game as possible */
+  body:not(.on-campus) .stats-panel__controls {
+    align-items: flex-end;
+  }
+
+  body:not(.on-campus) .stats-panel__button {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }

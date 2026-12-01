@@ -18,11 +18,11 @@ export default function StatsPanel({ playerCode }: StatsPanelProps) {
         <StatBar key={stat.key} label={stat.label} value={stat.value} max={stat.max} />
       ))}
       <div className="stats-panel__controls">
-        {controls.map(({ label, onClick, disabled }) =>
+        {controls.map(({ label, onClick, disabled, touchOnly }) =>
           onClick ? (
             <button
               key={label}
-              className="stats-panel__button"
+              className={touchOnly ? 'stats-panel__button stats-panel__button--touch' : 'stats-panel__button'}
               type="button"
               disabled={disabled}
               onClick={onClick}

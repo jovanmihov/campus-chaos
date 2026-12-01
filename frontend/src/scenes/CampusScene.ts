@@ -8,6 +8,7 @@ import MovementKeys from '../input/MovementKeys';
 import { isPortalDialogOpen, openPortalDialog } from '../portalDialog';
 import { isProbabilityGameOpen, startProbabilityGame } from '../probabilityGame';
 import { startAutosave, type Tile } from '../save';
+import { setSceneControls } from '../sceneControls';
 import Minimap from '../ui/Minimap';
 import TileGrid, { TILE } from '../world/TileGrid';
 
@@ -30,6 +31,8 @@ export default class CampusScene extends Phaser.Scene {
   private keys!: MovementKeys;
   private minimap?: Minimap;
   private savedTile?: Tile;
+  private blockActionAt!: (tile: Tile) => (() => void) | null;
+  private nextToBlock = false;
 
   constructor() {
     super('CampusScene');
@@ -45,6 +48,9 @@ export default class CampusScene extends Phaser.Scene {
   }
 
   create(): void {
+    document.body.classList.add('on-campus');
+    this.events.once('shutdown', () => document.body.classList.remove('on-campus'));
+
     // --- 1. The map image ---
     // The map and player are old low-res art: scale them up but keep their pixels sharp
     keepPixelated(this, 'map');
@@ -87,24 +93,20 @@ export default class CampusScene extends Phaser.Scene {
 
     // --- 7. Input ---
     this.keys = new MovementKeys(this);
-    this.input.keyboard!.on('keydown-SPACE', (event: KeyboardEvent) => {
-      if (event.repeat || isDialogOpen()) return;
-      const tile = this.player.tile;
-      if (probabilityBlock.isNextTo(tile)) {
-        startProbabilityGame();
-      } else if (portal.isNextTo(tile)) {
-        openPortalDialog('Something green waits on the other side.', () =>
-          this.scene.start('ComputerDefenseScene', { campusTile: this.player.tile })
-        );
-      } else if (grayPortal.isNextTo(tile)) {
-        openPortalDialog('Something gray waits on the other side.', () =>
-          this.scene.start('GrayDimensionScene', { campusTile: this.player.tile })
-        );
-      } else if (solitairePortal.isNextTo(tile)) {
-        openPortalDialog('Cards are shuffling themselves on the other side.', () =>
-          this.scene.start('CategorySolitaireScene', { campusTile: this.player.tile })
-        );
+    const enter = (glimpse: string, sceneKey: string) => () =>
+      openPortalDialog(glimpse, () => this.scene.start(sceneKey, { campusTile: this.player.tile }));
+    this.blockActionAt = (tile) => {
+      if (probabilityBlock.isNextTo(tile)) return startProbabilityGame;
+      if (portal.isNextTo(tile)) return enter('Something green waits on the other side.', 'ComputerDefenseScene');
+      if (grayPortal.isNextTo(tile)) return enter('Something gray waits on the other side.', 'GrayDimensionScene');
+      if (solitairePortal.isNextTo(tile)) {
+        return enter('Cards are shuffling themselves on the other side.', 'CategorySolitaireScene');
       }
+      return null;
+    };
+    this.nextToBlock = false;
+    this.input.keyboard!.on('keydown-SPACE', (event: KeyboardEvent) => {
+      if (!event.repeat) this.useBlock();
     });
 
     // --- 8. Minimap ---
@@ -118,6 +120,19 @@ export default class CampusScene extends Phaser.Scene {
       const { dx, dy } = this.keys.direction();
       if (this.player.walk(dx, dy)) this.keys.consumeTaps();
     }
+    this.updateEnterButton();
     if (this.minimap) this.minimap.update();
+  }
+
+  private useBlock(): void {
+    if (!isDialogOpen()) this.blockActionAt(this.player.tile)?.();
+  }
+
+  // Phones have no Space key, so next to a block the stats panel gets a button that does the same
+  private updateEnterButton(): void {
+    const next = this.blockActionAt(this.player.tile) !== null;
+    if (next === this.nextToBlock) return;
+    this.nextToBlock = next;
+    setSceneControls(this, next ? [{ label: 'Enter', onClick: () => this.useBlock(), touchOnly: true }] : []);
   }
 }

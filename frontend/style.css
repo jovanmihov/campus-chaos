@@ -14,6 +14,9 @@ html, body {
 }
 
 #phaser-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 1;
   min-width: 0;
   height: 100%;
@@ -21,4 +24,57 @@ html, body {
 
 #stats-root {
   display: flex;
+}
+
+/* Touch-only control; hidden for mouse users */
+.joystick {
+  display: none;
+}
+
+.joystick {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: rgba(232, 228, 245, 0.15);
+  border: 2px solid rgba(167, 159, 196, 0.6);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  z-index: 10;
+}
+
+.joystick__knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-radius: 50%;
+  background-color: rgba(232, 228, 245, 0.55);
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  body.has-movement .joystick {
+    display: block;
+  }
+}
+
+/* Browsers can't lock landscape without fullscreen, so on portrait phones the page is turned 90°.
+   Must match `rotated` in src/rotation.ts. */
+@media (pointer: coarse) and (orientation: portrait) {
+  #app {
+    position: fixed;
+    top: 0;
+    left: 100%;
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+    transform-origin: top left;
+    transform: rotate(90deg);
+  }
 }

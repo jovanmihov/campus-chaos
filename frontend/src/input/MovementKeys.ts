@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { joystickDirection } from './joystick';
 
 type Direction = 'up' | 'down' | 'left' | 'right';
 const DIRECTIONS: Direction[] = ['up', 'down', 'left', 'right'];
@@ -12,6 +13,9 @@ export default class MovementKeys {
     if (!scene.input.keyboard) {
       throw new Error('Keyboard input not available');
     }
+    document.body.classList.add('has-movement');
+    scene.events.once('shutdown', () => document.body.classList.remove('has-movement'));
+
     const cursors = scene.input.keyboard.createCursorKeys();
     const wasd = scene.input.keyboard.addKeys({
       up: Phaser.Input.Keyboard.KeyCodes.W,
@@ -29,7 +33,9 @@ export default class MovementKeys {
   /** -1, 0 or 1 on each axis */
   direction(): { dx: number; dy: number } {
     // Axes are read independently so two keys combine into a diagonal
-    return { dx: this.axis('left', 'right'), dy: this.axis('up', 'down') };
+    const dx = this.axis('left', 'right');
+    const dy = this.axis('up', 'down');
+    return dx || dy ? { dx, dy } : joystickDirection();
   }
 
   consumeTaps(): void {

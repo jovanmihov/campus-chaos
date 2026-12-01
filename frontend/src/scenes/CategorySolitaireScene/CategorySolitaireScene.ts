@@ -35,7 +35,7 @@ export default class CategorySolitaireScene extends Phaser.Scene {
   }
 
   private backButton() {
-    return { label: '< Back to campus', onClick: () => this.scene.start('CampusScene', { tile: this.campusTile }) };
+    return { label: '< Back', onClick: () => this.scene.start('CampusScene', { tile: this.campusTile }) };
   }
 
   private pickDifficulty(): void {
