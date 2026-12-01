@@ -22,11 +22,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Separate from deploy: in one job, deploy sometimes looked for the artifact before it was
+  # visible, and re-running that job uploaded a second "github-pages" artifact, which deploy rejects
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -49,6 +47,14 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

@@ -24,7 +24,6 @@ export default function PortalDialog() {
     <div className="probability-dialog__backdrop">
       <section className="probability-dialog" role="dialog" aria-modal="true" aria-label="A strange square">
         <h2 className="probability-dialog__title">A strange square</h2>
-        {/* Filler text until the real dialog is written */}
         <p className="probability-dialog__text">
           Lorem ipsum dolor sit amet. The square hums quietly. {dialog.glimpse}
         </p>
