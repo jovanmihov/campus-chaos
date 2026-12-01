@@ -9,7 +9,7 @@ const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const TINT = 0xff9090;
 const CONE_COLOR = 0xffe066;
 const SEEN_COLOR = 0xff3344;
-const RANGE = 6 * TILE;
+const RANGE = 5 * TILE;
 const FOV = Phaser.Math.DegToRad(70);
 // 2° apart leaves gaps under half a tile at full range, so no tile slips between rays
 const RAY_GAP = Phaser.Math.DegToRad(2);
